@@ -30,7 +30,7 @@ fun SpesWebChat(vm: ChatViewModel, onDrawer: () -> Unit, onSkydive: () -> Unit) 
     WebView(ctx).apply {
       setBackgroundColor(Color.BLACK)
       settings.javaScriptEnabled = true
-      settings.domStorageEnabled = true
+      settings.domStorageEnabled = true; settings.allowFileAccess = true
       webViewClient = object : WebViewClient() {
         override fun onPageFinished(v: WebView, u: String) { ok = true }
       }
