@@ -494,7 +494,8 @@ private fun AppRoot(
     val chatPane = remember(vm, attach) {
         movableContentOf { showMenu: Boolean, modifier: Modifier, layout: ChatPaneLayout, composer: Pair<Long?, ConversationDraft> ->
             val (owner, ownerDraft) = composer
-            ChatScreen(
+            androidx.compose.foundation.layout.Box(modifier) {
+ChatScreen(
                 vm = vm,
                 onNewChat = vm::newChat,
                 current = owner,
@@ -540,6 +541,8 @@ private fun AppRoot(
                 onSetupAccount = { screen = Screen.SETTINGS },
                 onSetupAccessibility = { Permissions.open(context, PermissionKey.ACCESSIBILITY) },
             )
+SpesWebChat(vm,{scope.launch{drawerState.open()}},{scope.launch{SkydiveRuntime.openOrSetUp(context)}})
+}
         }
     }
 

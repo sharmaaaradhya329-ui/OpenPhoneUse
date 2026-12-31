@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#06080f" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" href="/icon.svg?v=1798095549" type="image/svg+xml" />
+  <link rel="stylesheet" href="/style.css?v=1798210721" />
+  <title>SPES — WITXHERD X1</title>
+</head>
+<body>
+  <div class="edge-aura"></div>
+
+  <div class="app">
+    <canvas id="chatWaveCanvas"></canvas>
+    <header>
+      <div class="brand">
+        
+        <div class="brand-text">
+          <span class="brand-name">SPES</span>
+          <span class="brand-sub">WITXHERD X1</span>
+        </div>
+      </div>
+      <div id="enginePill" class="engine-pill">Ready</div>
+    </header>
+
+    <main id="chatScroll" class="chat-scroll">
+      <div id="welcome" class="welcome">
+        <h2>Hello.<br/>I'm SPES.</h2>
+        <p>Take a breath. You're in a safe space—type below or tap the blue Live button to talk.</p>
+        <div class="chips">
+          <button class="chip" onclick="quickSend('I feel a bit overwhelmed today.')">I feel overwhelmed</button>
+          <button class="chip" onclick="quickSend('I just need someone to listen right now.')">I need to vent</button>
+          <button class="chip" onclick="quickSend('Can you help me calm my mind?')">Help me calm down</button>
+        </div>
+      </div>
+    </main>
+
+    <div class="composer-wrap">
+      <form class="composer" onsubmit="handleTextSubmit(event)">
+        <input id="textInput" type="text" placeholder="Ask anything..." autocomplete="off" />
+        <div id="pillWave" class="pill-wave"><canvas id="pillWaveCanvas"></canvas></div>
+        <button type="button" id="chatMicBtn" class="icon-btn chat-mic-btn" onclick="toggleChatDictation()" title="Voice to text">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="23"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn live-launch-btn" onclick="openLiveMode()" title="SPES Live">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="10" x2="4" y2="14"/>
+            <line x1="8" y1="6" x2="8" y2="18"/>
+            <line x1="12" y1="3" x2="12" y2="21"/>
+            <line x1="16" y1="7" x2="16" y2="17"/>
+            <line x1="20" y1="10" x2="20" y2="14"/>
+          </svg>
+        </button>
+        <button type="submit" class="icon-btn send-btn" title="Send">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="live-overlay">
+    <div class="live-header">
+      <div class="live-badge"><span class="live-dot"></span> SPES LIVE</div>
+      <select id="voicePicker" onchange="setSpesVoice(this.value)" style="background:rgba(15,23,42,0.8);color:#a1a1aa;border:1px solid rgba(56,189,248,0.35);border-radius:999px;padding:6px 12px;font-size:0.78rem;outline:none;">
+        <option value="en-US-AvaMultilingualNeural">Ava (Warm F)</option>
+        <option value="en-US-AndrewMultilingualNeural">Andrew (Calm M)</option>
+        <option value="en-US-EmmaMultilingualNeural">Emma (Soft F)</option>
+        <option value="en-US-BrianMultilingualNeural">Brian (Deep M)</option>
+        <option value="en-GB-SoniaNeural">Sonia (UK F)</option>
+        <option value="en-GB-RyanNeural">Ryan (UK M)</option>
+      </select>
+      <div id="liveEngine" class="engine-pill">WITXHERD X1</div>
+    </div>
+
+    <div class="live-center">
+      <div id="liveStateLabel" class="live-state-label">Listening</div>
+      <div id="liveCaption" class="live-caption">I'm here. Go ahead whenever you're ready.</div>
+    </div>
+
+    <canvas id="auroraCanvas"></canvas>
+
+    <div class="live-controls">
+      <button id="liveMicBtn" class="live-ctrl-btn mic-on" onclick="toggleLiveMic()" title="Mic">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </button>
+      <button class="live-ctrl-btn end-btn" onclick="closeLiveMode()" title="End Live">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="/app.js?v=1798210721"></script>
+<script src="/whisper.js?v=1798210721"></script><script src="bridge.js"></script></body>
+</html>

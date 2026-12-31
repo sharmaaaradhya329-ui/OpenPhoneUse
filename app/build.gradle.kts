@@ -16,7 +16,7 @@ android {
     androidResources { noCompress += "bin" }
 
     defaultConfig {
-        applicationId = "com.phoneuse"
+        applicationId = "com.witxherd.spes"
         testInstrumentationRunner = "com.phoneuse.bench.OfflineNavigationBench"
         minSdk = 30
         targetSdk = 36
