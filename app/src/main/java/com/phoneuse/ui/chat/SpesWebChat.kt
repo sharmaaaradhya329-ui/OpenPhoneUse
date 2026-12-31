@@ -26,7 +26,7 @@ fun SpesWebChat(vm: ChatViewModel, onDrawer: () -> Unit, onSkydive: () -> Unit) 
     val js = "window.spesRender&&window.spesRender($arr,${JSONObject.quote(st)},$run)"
     wv?.evaluateJavascript(js, null)
   }
-  AndroidView(Modifier.fillMaxSize(), factory = { ctx ->
+  AndroidView(modifier = Modifier.fillMaxSize(), factory = { ctx ->
     WebView(ctx).apply {
       setBackgroundColor(Color.BLACK)
       settings.javaScriptEnabled = true

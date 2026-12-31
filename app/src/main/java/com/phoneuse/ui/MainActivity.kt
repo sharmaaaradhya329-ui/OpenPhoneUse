@@ -541,7 +541,7 @@ ChatScreen(
                 onSetupAccount = { screen = Screen.SETTINGS },
                 onSetupAccessibility = { Permissions.open(context, PermissionKey.ACCESSIBILITY) },
             )
-SpesWebChat(vm,{scope.launch{drawerState.open()}},{scope.launch{SkydiveRuntime.openOrSetUp(context)}})
+com.phoneuse.ui.chat.SpesWebChat(vm,{scope.launch{drawerState.open()}},{scope.launch{SkydiveRuntime.openOrSetUp(context)}})
 }
         }
     }
