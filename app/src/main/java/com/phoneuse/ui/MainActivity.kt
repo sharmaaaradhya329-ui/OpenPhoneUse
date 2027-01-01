@@ -438,7 +438,7 @@ private fun AppRoot(
         }
     }
     val webSearch by settings.webSearch.collectAsState(true)
-    val geminiLive by settings.geminiLive.collectAsState(false)
+    val geminiLive by settings.geminiLive.collectAsState(true)
     val memoryOn by settings.memoryEnabled.collectAsState(true)
     val autoRemember by settings.autoRemember.collectAsState(true)
     val personalization by settings.personalization.collectAsState(Personalization())
@@ -535,7 +535,7 @@ private fun AppRoot(
                 layout = layout,
                 paneState = chatPaneState,
                 onSkydive = { scope.launch { SkydiveRuntime.openOrSetUp(context) } },
-                geminiLive = geminiLive,
+                geminiLive = true,
                 setup = setupState.value,
                 onSetupAccount = { screen = Screen.SETTINGS },
                 onSetupAccessibility = { Permissions.open(context, PermissionKey.ACCESSIBILITY) },

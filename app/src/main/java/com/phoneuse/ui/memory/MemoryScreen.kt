@@ -444,7 +444,7 @@ private fun SearchField(value: String, onChange: (String) -> Unit, placeholder: 
             .padding(horizontal = side)
             .fillMaxWidth()
             .heightIn(min = 44.dp)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(c.sunken)
             .padding(start = 14.dp, end = 4.dp)
             .semantics { contentDescription = tr("Search memories", "기억 검색") },
@@ -588,7 +588,7 @@ private fun MemoryRow(
                     Icon(PuIcons.ChevronRight, null, tint = c.textSub, modifier = Modifier.size(17.dp))
                 }
             }
-            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = c.surface, shape = RoundedCornerShape(18.dp)) {
+            DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = c.surface, shape = RoundedCornerShape(4.dp)) {
                 DropdownMenuItem(text = { Text(tr("Edit", "고치기"), fontSize = 15.sp, color = c.text) }, onClick = {
                     menu = false
                     onEdit()
@@ -635,7 +635,7 @@ private fun MemoryEditDialog(
             Modifier
                 .fillMaxWidth()
                 .heightIn(min = 96.dp)
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(4.dp))
                 .background(c.sunken)
                 .padding(horizontal = 16.dp, vertical = 14.dp),
         ) {
@@ -658,7 +658,7 @@ private fun MemoryEditDialog(
                 tr("Delete this memory", "이 기억 지우기"),
                 Modifier
                     .padding(top = 6.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(4.dp))
                     .clickable(role = Role.Button, onClick = onDelete)
                     .heightIn(min = 44.dp)
                     .padding(horizontal = 4.dp, vertical = 12.dp),

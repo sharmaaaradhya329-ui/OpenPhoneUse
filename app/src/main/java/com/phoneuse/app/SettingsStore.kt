@@ -204,7 +204,7 @@ class SettingsStore internal constructor(
     val readAloud: Flow<Boolean> = store.data.map { it[READ_ALOUD] ?: false }
 
     /** Settings "고급 › 실험 기능 › Gemini Live (실험)": shows Gemini Live in the chat's ⋯ menu; off by default. */
-    val geminiLive: Flow<Boolean> = store.data.map { it[GEMINI_LIVE] ?: false }
+    val geminiLive: Flow<Boolean> = store.data.map { it[GEMINI_LIVE] ?: true }
 
     val notificationsAsked: Flow<Boolean> = store.data.map { it[NOTIF_ASKED] ?: false }
 

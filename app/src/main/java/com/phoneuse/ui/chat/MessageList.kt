@@ -212,7 +212,7 @@ fun MessageList(
 
 fun copyToClipboard(context: Context, text: String) {
     val cm = context.getSystemService(ClipboardManager::class.java) ?: return
-    cm.setPrimaryClip(ClipData.newPlainText("SPES", text))
+    cm.setPrimaryClip(ClipData.newPlainText("SPES // WITXHERD X1", text))
     // Android 13+ shows its own confirmation.
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Toast.makeText(context, tr("Copied", "복사했어요"), Toast.LENGTH_SHORT).show()
 }
@@ -264,7 +264,7 @@ private fun AnswerText(text: String) {
                 )
                 .padding(horizontal = 18.dp, vertical = 13.dp),
         )
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = c.surface, shape = RoundedCornerShape(20.dp)) {
+        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = c.surface, shape = RoundedCornerShape(4.dp)) {
             DropdownMenuItem(text = { Text(tr("Copy", "복사"), color = c.text) }, onClick = {
                 menu = false
                 copyToClipboard(context, NotifyText.plain(text).ifBlank { text })
@@ -278,8 +278,8 @@ private fun AnswerText(text: String) {
 }
 
 /** Both sides of the conversation: round, with the corner nearest the speaker drawn in. */
-private val BubbleShape = RoundedCornerShape(22.dp)
-private val AgentShape = RoundedCornerShape(18.dp)
+private val BubbleShape = RoundedCornerShape(4.dp)
+private val AgentShape = RoundedCornerShape(4.dp)
 
 /** What an answer leaves free on the far side, so the two sides stay apart. */
 internal val BubbleInset = 20.dp
@@ -289,7 +289,7 @@ internal val BubbleInset = 20.dp
 private fun AgentLine(at: Long?) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         com.phoneuse.ui.theme.Buddy(24.dp)
-        Text("SPES", fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = pu.text)
+        Text("SPES // WITXHERD X1", fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = pu.text)
         if (at != null) Text(
             android.text.format.DateFormat.getTimeFormat(LocalContext.current).format(java.util.Date(at)),
             fontSize = 12.sp, lineHeight = 17.sp, color = pu.textSub,
@@ -390,7 +390,7 @@ private fun UsedMemoryChips(used: List<MemoryRef>, onOpen: () -> Unit) {
     Row(
         Modifier
             .heightIn(min = 48.dp)
-            .clip(RoundedCornerShape(24.dp))
+            .clip(RoundedCornerShape(4.dp))
             .clickable(role = Role.Button, onClickLabel = tr("Open memory", "메모리 열기"), onClick = onOpen)
             .padding(start = 4.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -435,7 +435,7 @@ private fun NoticeLine(text: String) {
 private fun StepsPanel(steps: List<StepLog>, live: Boolean, diagnostics: Boolean) {
     val c = pu
     var open by rememberSaveable { mutableStateOf(false) }
-    val shape = RoundedCornerShape(24.dp)
+    val shape = RoundedCornerShape(4.dp)
     val toggle = Modifier.clickable(
         role = Role.Button,
         onClickLabel = if (open) tr("Collapse steps", "단계 접기") else tr("Expand steps", "단계 펼치기"),
@@ -446,7 +446,7 @@ private fun StepsPanel(steps: List<StepLog>, live: Boolean, diagnostics: Boolean
             .animateContentSize(spring(dampingRatio = 1f, stiffness = 400f)),
     ) {
         Row(
-            (if (live) Modifier.fillMaxWidth() else Modifier.clip(RoundedCornerShape(16.dp)))
+            (if (live) Modifier.fillMaxWidth() else Modifier.clip(RoundedCornerShape(4.dp)))
                 .then(toggle)
                 .heightIn(min = if (live) 64.dp else 44.dp)
                 .padding(start = if (live) 18.dp else 4.dp, end = if (live) 16.dp else 10.dp, top = 8.dp, bottom = 8.dp),
