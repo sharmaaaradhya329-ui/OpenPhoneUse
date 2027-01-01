@@ -85,7 +85,7 @@ fun Buddy(
         label = "sway",
     )
     val loud by animateFloatAsState(level, spring(stiffness = Spring.StiffnessMediumLow), label = "loud")
-    Canvas(modifier.size(size)) {
+    SpesIconBox(modifier.size(size)) {
         drawBuddy(buddyFrame(mood, blink, sway, loud), tone)
     }
 }
@@ -173,4 +173,9 @@ private fun DrawScope.drawEyes(frame: BuddyFrame, cx: Float, cy: Float, fw: Floa
 private fun DrawScope.pill(color: Color, cx: Float, cy: Float, w: Float, h: Float) {
     val height = h.coerceAtLeast(w * 0.34f)
     drawRoundRect(color, Offset(cx - w / 2, cy - height / 2), Size(w, height), CornerRadius(w / 2, minOf(w, height) / 2))
+}
+
+@androidx.compose.runtime.Composable
+private fun SpesIconBox(modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier, contentDescription: String? = null, onDraw: androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit) {
+  androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(com.phoneuse.R.drawable.spes_ic_fg), contentDescription, modifier)
 }

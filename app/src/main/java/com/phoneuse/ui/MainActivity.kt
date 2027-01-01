@@ -494,8 +494,7 @@ private fun AppRoot(
     val chatPane = remember(vm, attach) {
         movableContentOf { showMenu: Boolean, modifier: Modifier, layout: ChatPaneLayout, composer: Pair<Long?, ConversationDraft> ->
             val (owner, ownerDraft) = composer
-            androidx.compose.foundation.layout.Box(modifier) {
-ChatScreen(
+            ChatScreen(
                 vm = vm,
                 onNewChat = vm::newChat,
                 current = owner,
@@ -541,8 +540,6 @@ ChatScreen(
                 onSetupAccount = { screen = Screen.SETTINGS },
                 onSetupAccessibility = { Permissions.open(context, PermissionKey.ACCESSIBILITY) },
             )
-com.phoneuse.ui.chat.SpesWebChat(vm,{scope.launch{drawerState.open()}},{scope.launch{SkydiveRuntime.openOrSetUp(context)}})
-}
         }
     }
 
@@ -551,6 +548,7 @@ com.phoneuse.ui.chat.SpesWebChat(vm,{scope.launch{drawerState.open()}},{scope.la
     val sideInsets = WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)
 
     BoxWithConstraints(Modifier.fillMaxSize().background(c.bg)) {
+        com.phoneuse.ui.theme.SpesBackdrop(runningHere)
         val fold = FoldLayoutPolicy.decide(
             widthDp = maxWidth.value.toInt(),
             multiWindow = multiWindow,

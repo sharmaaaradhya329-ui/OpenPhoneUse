@@ -212,7 +212,7 @@ fun MessageList(
 
 fun copyToClipboard(context: Context, text: String) {
     val cm = context.getSystemService(ClipboardManager::class.java) ?: return
-    cm.setPrimaryClip(ClipData.newPlainText("OpenPhoneUse", text))
+    cm.setPrimaryClip(ClipData.newPlainText("SPES", text))
     // Android 13+ shows its own confirmation.
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) Toast.makeText(context, tr("Copied", "복사했어요"), Toast.LENGTH_SHORT).show()
 }
@@ -289,7 +289,7 @@ internal val BubbleInset = 20.dp
 private fun AgentLine(at: Long?) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         com.phoneuse.ui.theme.Buddy(24.dp)
-        Text("OpenPhoneUse", fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = pu.text)
+        Text("SPES", fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.Bold, color = pu.text)
         if (at != null) Text(
             android.text.format.DateFormat.getTimeFormat(LocalContext.current).format(java.util.Date(at)),
             fontSize = 12.sp, lineHeight = 17.sp, color = pu.textSub,

@@ -69,7 +69,7 @@ object ExportFormats {
 
     private fun role(m: ChatMessage): String = when (m.role) {
         MessageRole.USER -> com.phoneuse.i18n.tr("You", "나")
-        else -> "OpenPhoneUse"
+        else -> "SPES"
     }
 
     private fun time(ms: Long, zone: ZoneId) = stamp.withZone(zone).format(Instant.ofEpochMilli(ms))
@@ -97,7 +97,7 @@ object ExportFormats {
     }
 
     fun text(conversations: List<Pair<Conversation, List<ChatMessage>>>, attachments: Boolean, exportedAt: Long, zone: ZoneId = ZoneId.systemDefault()): String = buildString {
-        append("OpenPhoneUse · ").append(time(exportedAt, zone)).append("\n")
+        append("SPES · ").append(time(exportedAt, zone)).append("\n")
         for ((c, messages) in conversations) {
             append("\n==== ").append(c.title.ifBlank { "—" }).append(" ====\n")
             for (m in messages) {
