@@ -358,7 +358,7 @@ private fun CompactDock(state: AgentUiState, onExpand: () -> Unit, onStop: () ->
       state.lines.lastOrNull()?.let{Text(plainLine(it),fontSize=12.sp,color=c.textSub,maxLines=1,overflow=TextOverflow.Ellipsis)}
      }
     }
-    Box(Modifier.clip(sh).background(Color.White).clickable{ContextCompat.startForegroundService(ctx,Intent(ctx,LiveService::class.java))}.padding(horizontal=10.dp,vertical=8.dp)){Text("LIVE",fontSize=11.sp,fontWeight=FontWeight.Bold,color=Color.Black)}
+    Box(Modifier.size(38.dp).clip(CircleShape).background(Color(0xFF0E0E12)).border(1.3.dp,Color(0xDDFFFFFF),CircleShape).clickable{onStop();android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({ContextCompat.startForegroundService(ctx,Intent(ctx,LiveService::class.java).putExtra(LiveService.CONTROL,true))},250L)},Alignment.Center){Box(Modifier.size(12.dp).clip(CircleShape).background(Color.White))}
     Spacer(Modifier.width(6.dp)); StopPill(onStop)
    }
   }

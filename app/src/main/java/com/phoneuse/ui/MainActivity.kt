@@ -1,4 +1,12 @@
 package com.phoneuse.ui
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import com.phoneuse.live.LiveService
+import androidx.core.content.ContextCompat
 
 import android.Manifest
 import android.content.Context
@@ -744,6 +752,7 @@ private fun AppRoot(
     
         val liveSteps by SkydiveRuntime.chatRunner.liveSteps.collectAsState()
         com.phoneuse.ui.theme.SpesBackdrop(runningHere, liveSteps.map { it.toString() })
+ if(screen==Screen.CHAT){val lx=LocalContext.current;Box(Modifier.align(Alignment.BottomEnd).padding(end=16.dp,bottom=92.dp).size(50.dp).clip(CircleShape).background(Color(0xE608080A)).border(1.4.dp,Color(0xCCFFFFFF),CircleShape).clickable{ContextCompat.startForegroundService(lx,Intent(lx,LiveService::class.java).putExtra(LiveService.CONTROL,true))},Alignment.Center){Box(Modifier.size(15.dp).clip(CircleShape).background(Color.White))}}
 }
 
     if (liveSheetOpen) {

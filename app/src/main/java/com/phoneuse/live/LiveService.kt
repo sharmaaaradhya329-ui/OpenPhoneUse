@@ -105,6 +105,7 @@ class LiveService : Service() {
                             for (text in panel.instructions) send(LiveProtocol.text(text))
                         }
                         launch { audio.playback() }
+launch { delay(300); send(LiveProtocol.text("Live voice connected. Greet me casually in 1 short witty sentence.")) }
                         while (isActive) {
                             screen.frame { send(LiveProtocol.media(it, true)) }
                             delay(1000)
