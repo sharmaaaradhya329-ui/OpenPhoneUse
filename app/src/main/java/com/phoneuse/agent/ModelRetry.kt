@@ -18,9 +18,9 @@ import kotlin.random.Random
  */
 internal object ModelRetry {
     const val NETWORK_RETRIES = 2
-    const val RATE_RETRIES = 4
-    const val BASE_MS = 1000L
-    const val MAX_WAIT_MS = 30_000L
+    const val RATE_RETRIES = 2
+    const val BASE_MS = 300L
+    const val MAX_WAIT_MS = 3_000L
 
     fun usageLimit(e: ModelException): Boolean {
         if (e.code in USAGE_CODES) return true

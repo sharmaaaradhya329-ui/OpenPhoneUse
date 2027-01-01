@@ -321,7 +321,7 @@ class ToolExecutor(
             // sample until invalidated, refreshing only during the streamed turn, never after it.
             var reads = 0
             repeat(10) {
-                delay(90)
+                delay(40)
                 if (session != device.interruptions()) return
                 val revision = device.screenRevision()
                 if (revision == 0L || revision == launchSample?.revision) return@repeat
@@ -329,7 +329,7 @@ class ToolExecutor(
                 val tree = device.snapshot()
                 if (tree.packageName != pkg || tree.activeIsSystem || tree.truncated ||
                     tree.appRoots.isEmpty() || com.phoneuse.screen.ScreenBusy.isBusy(tree)) return@repeat
-                delay(96)
+                delay(40)
                 if (revision == device.screenRevision() && session == device.interruptions()) {
                     launchSample = LaunchSample(tree, revision, session)
                 }
@@ -1686,7 +1686,7 @@ class ToolExecutor(
         return withTimeoutOrNull(budget) {
             // The gesture callback can precede the last animation frame. Coalesce
             // early events before the first comparison, even on very fast devices.
-            if (tool == "swipe") delay(205L)
+            if (tool == "swipe") delay(90L)
             var lastMismatch: CompressedScreen? = null
             var repeated = 0
             repeat(36) { attempt ->

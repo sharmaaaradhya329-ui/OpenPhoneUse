@@ -657,7 +657,7 @@ internal class ModelPlans(private val executor: ToolExecutor, private val steeri
             if (plan.panel != null && step.checked != null && screen.find(step) == null &&
                 screen.options(step).size == 1 && !executor.stablePlanResult(screen)) {
                 val window = screen.options(step).values.single().windowId
-                delay(130)
+                delay(50)
                 if (!live()) return moved()
                 last = act("get_screen", empty, screen)
                 screen = last.screen?.takeIf { safe(it) && it.options(step).values.any { n -> n.windowId == window } }
@@ -842,7 +842,7 @@ internal class ModelPlans(private val executor: ToolExecutor, private val steeri
         // The event path already required two identical complete observations and an allowed capture.
         // On a normal quick settle do a second independent, protected read before claiming completion.
         if (!executor.stablePlanResult(screen)) {
-            delay(100)
+            delay(45)
             if (!live()) return moved()
             last = act("get_screen", empty, screen)
             if (last.screen?.let(::verified) != true) return mismatch("Final state changed.")

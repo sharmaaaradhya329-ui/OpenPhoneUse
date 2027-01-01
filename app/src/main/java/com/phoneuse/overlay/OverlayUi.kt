@@ -1,4 +1,10 @@
 package com.phoneuse.overlay
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import com.phoneuse.live.LiveService
+import androidx.core.content.ContextCompat
+import androidx.compose.ui.platform.LocalContext
+import android.content.Intent
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -337,45 +343,26 @@ private fun phaseLabel(phase: AgentPhase): String = when (phase) {
  */
 @Composable
 private fun CompactDock(state: AgentUiState, onExpand: () -> Unit, onStop: () -> Unit) {
-    val c = pu
-    val shape = RoundedCornerShape(30.dp)
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-            .padding(bottom = 12.dp),
-        contentAlignment = Alignment.BottomCenter,
-    ) {
-        Row(
-            Modifier
-                .widthIn(max = 420.dp)
-                .floating(shape, strong = true)
-                .clip(shape)
-                .background(c.surface)
-                .padding(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Row(
-                Modifier
-                    .weight(1f, fill = false)
-                    .clip(RoundedCornerShape(24.dp))
-                    .clickable(role = Role.Button, onClickLabel = tr("Show the panel", "패널 펼치기"), onClick = onExpand)
-                    .heightIn(min = 48.dp)
-                    .padding(start = 4.dp, end = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Buddy(40.dp, mood = phaseMood(state.phase))
-                Spacer(Modifier.width(10.dp))
-                Column(Modifier.weight(1f, fill = false)) {
-                    Text(phaseLabel(state.phase), fontSize = 15.5.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = c.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    state.lines.lastOrNull()?.let { Text(plainLine(it), fontSize = 13.sp, lineHeight = 17.sp, color = c.textSub, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                }
-                Spacer(Modifier.width(6.dp))
-                Icon(PuIcons.ChevronUp, null, tint = c.textSub, modifier = Modifier.size(18.dp))
-            }
-            StopPill(onStop)
-        }
+ val c=pu; val ctx=LocalContext.current; var side by remember{mutableStateOf(false)}
+ val sh=RoundedCornerShape(4.dp); val ins=WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal+WindowInsetsSides.Bottom)
+ Box(Modifier.fillMaxWidth().windowInsetsPadding(ins).padding(12.dp),if(side)Alignment.BottomEnd else Alignment.BottomCenter) {
+  if (side) {
+   Box(Modifier.size(56.dp).clip(CircleShape).background(Color(0xFF000000)).border(1.5.dp,Color(0xAAFFFFFF),CircleShape).clickable{side=false},Alignment.Center){Buddy(34.dp,mood=phaseMood(state.phase))}
+  } else {
+   val drag=Modifier.pointerInput(Unit){detectHorizontalDragGestures{_,d->if(kotlin.math.abs(d)>16f)side=true}}
+   Row(Modifier.widthIn(max=440.dp).clip(sh).background(Color(0xF208080A)).border(1.dp,Color(0x52FFFFFF),sh).then(drag).padding(6.dp),verticalAlignment=Alignment.CenterVertically) {
+    Row(Modifier.weight(1f,false).clip(sh).clickable(onClick=onExpand).heightIn(min=44.dp).padding(6.dp),verticalAlignment=Alignment.CenterVertically) {
+     Buddy(34.dp,mood=phaseMood(state.phase)); Spacer(Modifier.width(8.dp))
+     Column(Modifier.weight(1f,false)) {
+      Text(phaseLabel(state.phase),fontSize=14.sp,fontWeight=FontWeight.SemiBold,color=c.text,maxLines=1,overflow=TextOverflow.Ellipsis)
+      state.lines.lastOrNull()?.let{Text(plainLine(it),fontSize=12.sp,color=c.textSub,maxLines=1,overflow=TextOverflow.Ellipsis)}
+     }
     }
+    Box(Modifier.clip(sh).background(Color.White).clickable{ContextCompat.startForegroundService(ctx,Intent(ctx,LiveService::class.java))}.padding(horizontal=10.dp,vertical=8.dp)){Text("LIVE",fontSize=11.sp,fontWeight=FontWeight.Bold,color=Color.Black)}
+    Spacer(Modifier.width(6.dp)); StopPill(onStop)
+   }
+  }
+ }
 }
 
 @Composable

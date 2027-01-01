@@ -69,7 +69,7 @@ class ChatCompletionsClient(
         tools: List<ToolSpec>,
         onTextDelta: (String) -> Unit,
     ): ModelTurn {
-        var effort = options.effort.takeIf { effortKey() !in noEffort }
+        var effort = if (options.model.contains("lite",true)||options.model.contains("flash",true)) null else options.effort.takeIf { effortKey() !in noEffort }
         var usage = endpoint.baseUrl !in noStreamOptions
         while (true) {
             try {
