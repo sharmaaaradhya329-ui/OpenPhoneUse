@@ -742,7 +742,8 @@ private fun AppRoot(
         }
         if (tabs) withDrawer { place() } else place()
     
-        com.phoneuse.ui.theme.SpesBackdrop(runningHere)
+        val liveSteps by SkydiveRuntime.chatRunner.liveSteps.collectAsState()
+        com.phoneuse.ui.theme.SpesBackdrop(runningHere, liveSteps.map { it.toString() })
 }
 
     if (liveSheetOpen) {
