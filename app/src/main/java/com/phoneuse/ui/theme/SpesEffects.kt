@@ -4,27 +4,34 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.*
-import androidx.compose.ui.graphics.*
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
 import kotlin.math.*
 @Composable
 fun SpesBackdrop(running: Boolean) {
-  val ts = rememberInfiniteTransition("s").animateFloat(0f, 6.283f, infiniteRepeatable(tween(11000, easing = LinearEasing)), "t")
+  val ts = rememberInfiniteTransition("s").animateFloat(0f, 6.283f, infiniteRepeatable(tween(14000, easing = LinearEasing)), "t")
+  val act = animateFloatAsState(if (running) 1f else 0f, tween(450), label = "a")
   Canvas(Modifier.fillMaxSize()) {
-    val t = ts.value; val w = size.width; val h = size.height
-    drawRect(Brush.radialGradient(listOf(Color(0x2CDC143C), Color(0x12DC143C), Color.Transparent), Offset(w * 0.96f, h * 0.02f), maxOf(w, h) * 0.7f))
-    for (i in 0 until 22) {
-      val x = w * (((i * 73 % 100) / 100f) * 0.46f + 0.52f) + sin(t + i) * 8f
-      val y = h * (((i * 41 % 100) / 100f) * 0.32f + 0.02f) + cos(t * 1.1f + i) * 8f
-      val s = 3.2f + (i % 4) * 1.3f
-      val a = 0.2f + 0.42f * ((sin(t * 1.4f + i) + 1f) * 0.5f)
-      drawRoundRect(Color(0xFFE11D48).copy(alpha = a), Offset(x, y), Size(s, s), CornerRadius(2f, 2f))
+    val t = ts.value; val a = act.value; val w = size.width; val h = size.height
+    val pts = Array(20) { i ->
+      val x = w * (((i * 67 + 19) % 92 + 4) / 100f) + sin(t + i) * (18f + 18f * a)
+      val y = h * (((i * 43 + 11) % 88 + 6) / 100f) + cos(t * 1.2f + i) * (18f + 18f * a)
+      Offset(x, y)
     }
-    if (running) {
-      val g = Color(0x75DC143C)
-      drawRect(Brush.verticalGradient(listOf(Color.Transparent, g), h * 0.75f, h))
-      drawRect(Brush.horizontalGradient(listOf(g, Color.Transparent), 0f, w * 0.12f), Offset(0f, h * 0.5f), Size(w * 0.12f, h * 0.5f))
-      drawRect(Brush.horizontalGradient(listOf(Color.Transparent, g), w * 0.88f, w), Offset(w * 0.88f, h * 0.5f), Size(w * 0.12f, h * 0.5f))
+    val md = minOf(w, h) * (0.24f + 0.14f * a)
+    for (i in pts.indices) {
+      for (j in i + 1 until pts.size) {
+        val d = hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y)
+        if (d < md) {
+          val k = (1f - d / md) * (0.12f + 0.36f * a)
+          drawLine(Color.White.copy(alpha = k), pts[i], pts[j], 0.9f + 0.8f * a)
+          if (a > 0.05f) {
+            val u = ((t * 0.8f + i * 0.37f + j * 0.21f) % 1f + 1f) % 1f
+            drawCircle(Color.White.copy(alpha = (k * 1.7f).coerceAtMost(0.95f)), 2.4f, Offset(pts[i].x + (pts[j].x - pts[i].x) * u, pts[i].y + (pts[j].y - pts[i].y) * u))
+          }
+        }
+      }
+      drawCircle(Color.White.copy(alpha = 0.18f + 0.45f * a), 2.2f + 1.4f * a, pts[i])
     }
   }
 }
