@@ -548,7 +548,6 @@ private fun AppRoot(
     val sideInsets = WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)
 
     BoxWithConstraints(Modifier.fillMaxSize().background(c.bg)) {
-        com.phoneuse.ui.theme.SpesBackdrop(runningHere)
         val fold = FoldLayoutPolicy.decide(
             widthDp = maxWidth.value.toInt(),
             multiWindow = multiWindow,
@@ -742,7 +741,9 @@ private fun AppRoot(
             }
         }
         if (tabs) withDrawer { place() } else place()
-    }
+    
+        com.phoneuse.ui.theme.SpesBackdrop(runningHere)
+}
 
     if (liveSheetOpen) {
         SkydiveSheet(microphone, onMicrophone = { microphone = it; SkydiveRuntime.enableMicrophone(context) }, onDismiss = { liveSheetOpen = false })
